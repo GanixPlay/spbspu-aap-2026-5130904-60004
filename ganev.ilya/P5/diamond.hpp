@@ -12,8 +12,8 @@ class Diamond: public Shape
     void move(double dx, double dy) override;
     void scale(double coeff) override;
   protected:
-    double d1, d2;
-    point_t center;
+    double d1_, d2_;
+    point_t center_;
 };
 
 #endif
