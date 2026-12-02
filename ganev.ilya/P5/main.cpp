@@ -15,9 +15,24 @@ int main()
 {
   try
   {
-      Rectangle rect (4.0, 6.0, {2.0, 3.0});
-      Xquare xq (4.0, {-3.0, 2.0});
-      Diamond diam(6.0, 4.0, {5.0, -2.0});
+    const double rectangle_width = 4.0;
+    const double rectangle_height = 6.0;
+
+    const double rectangle_x = 2.0;
+    const double rectangle_y = 3.0;
+
+    const double xquare_diagonal = 4.0;
+    const double xquare_x = -3.0;
+    const double xquare_y = 2.0;
+
+    const double diamond_diagonal_x = 6.0;
+    const double diamond_diagonal_y = 4.0;
+    const double diamond_x = 5.0;
+    const double diamond_y = -2.0;
+    
+    Rectangle rect(rectangle_width, rectangle_height, {rectangle_x, rectangle_y});
+    Xquare xq(xquare_diagonal, {xquare_x, xquare_y});
+    Diamond diam(diamond_diagonal_x, diamond_diagonal_y, {diamond_x, diamond_y});
 
     Shape* shapes[] = {&rect, &xq, &diam};
 
@@ -53,12 +68,12 @@ int main()
 
 void ganev::printShapes(Shape* shapes[], int count)
 {
-  double totalArea = 0.0;
+  double total_area = 0.0;
 
-  double minX = 0.0;
-  double maxX = 0.0;
-  double minY = 0.0;
-  double maxY = 0.0;
+  double min_x = 0.0;
+  double max_x = 0.0;
+  double min_y = 0.0;
+  double max_y = 0.0;
 
   for (int i = 0; i < count; i++)
   {
@@ -68,7 +83,7 @@ void ganev::printShapes(Shape* shapes[], int count)
     std::cout << "Frame width " << frame.width << "\n";
     std::cout << "Frame height " << frame.height << "\n";
     std::cout << "Center " << frame.pos.x << " " << frame.pos.y << "\n";
-    totalArea += shapes[i]->getArea();
+    total_area += shapes[i]->getArea();
 
     const double left = frame.pos.x - frame.width / 2.0;
     const double right = frame.pos.x + frame.width / 2.0;
@@ -77,24 +92,24 @@ void ganev::printShapes(Shape* shapes[], int count)
 
     if (i == 0)
     {
-        minX = left;
-        maxX = right;
-        minY = bottom;
-        maxY = top;
+        min_x = left;
+        max_x = right;
+        min_y = bottom;
+        max_y = top;
     }
     else
     {
-        if (left < minX) minX = left;
-        if (right > maxX) maxX = right;
-        if (bottom < minY) minY = bottom;
-        if (top > maxY) maxY = top;
+        if (left < min_x) min_x = left;
+        if (right > max_x) max_x = right;
+        if (bottom < min_y) min_y = bottom;
+        if (top > max_y) max_y = top;
     }
   }
 
-  std::cout << "Total area: " << totalArea << "\n";
-  std::cout << "Total frame rectangle width: " << maxX - minX << "\n";
-  std::cout << "Total frame rectangle height: " << maxY - minY << "\n";
-  std::cout << "Center: " << (minX + maxX) / 2.0 << " " << (minY + maxY) / 2.0 << "\n";
+  std::cout << "Total area: " << total_area << "\n";
+  std::cout << "Total frame rectangle width: " << max_x - min_x << "\n";
+  std::cout << "Total frame rectangle height: " << max_y - min_y << "\n";
+  std::cout << "Center: " << (min_x + max_x) / 2.0 << " " << (min_y + max_y) / 2.0 << "\n";
 }
 
 void ganev::scaleAll(Shape* shapes[], int count, const point_t& pivot, double coefficient)
