@@ -2,8 +2,8 @@
 #define DIAMOND_HPP
 
 #include "shape.hpp"
-class Diamond:
-  public Shape {
+class Diamond: public Shape
+{
 public:
   Diamond(double d1, double d2, point_t p);
   double getArea() override;
