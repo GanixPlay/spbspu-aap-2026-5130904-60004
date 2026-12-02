@@ -29,7 +29,6 @@ int main()
     const double diamond_diagonal_y = 4.0;
     const double diamond_x = 5.0;
     const double diamond_y = -2.0;
-    
     Rectangle rect(rectangle_width, rectangle_height, {rectangle_x, rectangle_y});
     Xquare xq(xquare_diagonal, {xquare_x, xquare_y});
     Diamond diam(diamond_diagonal_x, diamond_diagonal_y, {diamond_x, diamond_y});
