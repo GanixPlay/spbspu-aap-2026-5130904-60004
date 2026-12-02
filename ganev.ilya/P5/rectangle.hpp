@@ -3,8 +3,8 @@
 
 #include "shape.hpp"
 
-class Rectangle:
-  public Shape {
+class Rectangle: public Shape
+{
 public:
   Rectangle(double w, double h, point_t p);
   double getArea() override;
