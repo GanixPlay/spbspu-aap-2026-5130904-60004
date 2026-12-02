@@ -1,4 +1,6 @@
-#pragma once
+#ifndef SHAPE_HPP
+#define SHAPE_HPP
+
 #include "base-types.hpp"
 
 class Shape
@@ -11,3 +13,4 @@ class Shape
     virtual void scale(double coeff) = 0;
     virtual ~Shape() = default;
 };
+#endif
