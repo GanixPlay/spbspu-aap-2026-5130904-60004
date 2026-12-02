@@ -104,11 +104,11 @@ void ganev::printShapes(Shape* shapes[], int count)
         if (top > max_y) max_y = top;
     }
   }
-
+  const double half = 2.0;
   std::cout << "Total area: " << total_area << "\n";
   std::cout << "Total frame rectangle width: " << max_x - min_x << "\n";
   std::cout << "Total frame rectangle height: " << max_y - min_y << "\n";
-  std::cout << "Center: " << (min_x + max_x) / 2.0 << " " << (min_y + max_y) / 2.0 << "\n";
+  std::cout << "Center: " << (min_x + max_x) / half << " " << (min_y + max_y) / half << "\n";
 }
 
 void ganev::scaleAll(Shape* shapes[], int count, const point_t& pivot, double coefficient)
@@ -126,3 +126,4 @@ void ganev::scaleAll(Shape* shapes[], int count, const point_t& pivot, double co
     shapes[i]->move((center.x - pivot.x) * coefficient, (center.y - pivot.y) * coefficient);
   }
 }
+
