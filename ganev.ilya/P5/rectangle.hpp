@@ -13,6 +13,6 @@ class Rectangle: public Shape
     void move(double dx, double dy) override;
     void scale(double coeff) override;
   private:
-    rectangle_t rect;
+    rectangle_t rect_;
 };
 #endif
