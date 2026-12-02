@@ -91,17 +91,29 @@ void ganev::printShapes(Shape* shapes[], int count)
 
     if (i == 0)
     {
-        min_x = left;
-        max_x = right;
-        min_y = bottom;
-        max_y = top;
+      min_x = left;
+      max_x = right;
+      min_y = bottom;
+      max_y = top;
     }
     else
     {
-        if (left < min_x) min_x = left;
-        if (right > max_x) max_x = right;
-        if (bottom < min_y) min_y = bottom;
-        if (top > max_y) max_y = top;
+      if (left < min_x)
+      {
+        min_x = left;
+      }
+      if (right > max_x)
+      {
+        max_x = right;
+      }
+      if (bottom < min_y)
+      {
+        min_y = bottom;
+      }
+      if (top > max_y)
+      {
+        max_y = top;
+      }
     }
   }
   const double half = 2.0;
