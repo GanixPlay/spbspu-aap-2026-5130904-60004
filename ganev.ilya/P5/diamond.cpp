@@ -1,6 +1,6 @@
 #include "diamond.hpp"
 
-Diamond::Diamond(double d1, double d2, point_t p) :
+Diamond::Diamond(double d1, double d2, point_t p):
   d1_(d1),
   d2_(d2),
   center_(p)
