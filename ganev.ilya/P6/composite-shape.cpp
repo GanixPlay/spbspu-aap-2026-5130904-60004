@@ -3,11 +3,13 @@
 #include <iostream>
 
 Composit::Composit():
-  list_(nullptr), size_(0)
+  list_(nullptr),
+  size_(0)
 {}
 
 Composit::Composit(const Composit& other):
-  list_(new Shape*[other.size_]), size_(0)
+  list_(new Shape*[other.size_]),
+  size_(0)
 {
   try
   {
@@ -17,7 +19,7 @@ Composit::Composit(const Composit& other):
       size_++;
     }
   }
-  catch(...)
+  catch (...)
   {
     clear();
     throw;
@@ -58,7 +60,7 @@ Composit::~Composit()
 
 void Composit::add(Shape* shape, int index)
 {
-  Shape** tmp = new Shape*[size_ + 1];
+  Shape** const tmp = new Shape*[size_ + 1];
   for (int i = 0; i < index; i++)
   {
     tmp[i] = list_[i];
@@ -137,7 +139,7 @@ void Composit::remove(int index)
   {
     throw std::out_of_range("Index out of range");
   }
-  Shape** tmp = new Shape*[size_ - 1];
+  Shape** const tmp = new Shape*[size_ - 1];
   for (int i = 0; i < index; i++)
   {
     tmp[i] = list_[i];
