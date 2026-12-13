@@ -1,7 +1,8 @@
 #include "rectangle.hpp"
 
 Rectangle::Rectangle(double w, double h, point_t p):
-  Shape(), rect_{w, h, p}
+  Shape(),
+  rect_{w, h, p}
 {}
 
 Shape* Rectangle::clone()
