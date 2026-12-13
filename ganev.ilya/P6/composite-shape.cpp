@@ -27,7 +27,8 @@ Composit::Composit(const Composit& other):
 }
 
 Composit::Composit(Composit&& other):
-  list_(other.list_), size_(other.size_)
+  list_(other.list_),
+  size_(other.size_)
 {
   other.list_ = nullptr;
   other.size_ = 0;
