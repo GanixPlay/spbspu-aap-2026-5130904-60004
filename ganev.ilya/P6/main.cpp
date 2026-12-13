@@ -39,8 +39,6 @@ int main()
     shapes.append(&xq);
     shapes.append(&diam);
 
-    const int count = 3;
-
     std::cout << "Before scaling:\n";
     ganev::printShapes(shapes);
     std::cout << "\n";
