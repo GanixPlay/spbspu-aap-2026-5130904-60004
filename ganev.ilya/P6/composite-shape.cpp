@@ -20,9 +20,8 @@ Composit::Composit(const Composit& other):
   catch(...)
   {
     clear();
-    delete[] list_;
     throw;
-  } 
+  }
 }
 
 Composit::Composit(Composit&& other):
@@ -155,7 +154,7 @@ void Composit::remove(int index)
 
 void Composit::dropFirst()
 {
-  if (size_ == 0)
+  if (empty())
   {
     throw std::logic_error("Shape is empty");
   }
@@ -164,7 +163,7 @@ void Composit::dropFirst()
 
 void Composit::dropLast()
 {
-  if (size_ == 0)
+  if (empty())
   {
     throw std::logic_error("Shape is empty");
   }

@@ -8,3 +8,4 @@ Shape* Xquare::clone()
 {
   return new Xquare(*this);
 }
+
