@@ -138,4 +138,3 @@ void ganev::scaleAll(Shape* shapes[], int count, const point_t& pivot, double co
     shapes[i]->move((center.x - pivot.x) * coefficient, (center.y - pivot.y) * coefficient);
   }
 }
-
