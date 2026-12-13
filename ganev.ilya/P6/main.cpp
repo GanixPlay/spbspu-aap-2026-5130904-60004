@@ -1,145 +1,194 @@
-#include <iostream>
-#include "../common/base-types.hpp"
-#include "../common/shape.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/xquare.hpp"
-#include "../common/diamond.hpp"
 #include "composite-shape.hpp"
+#include "../common/shape.hpp"
+#include <iostream>
 
-namespace ganev
-{
-  void printShapes(Composit& shapes);
-  void scaleAll(Composit& shapes, const point_t& pivot, double coefficient);
-}
+Composit::Composit():
+  list_(nullptr),
+  size_(0)
+{}
 
-int main()
+Composit::Composit(const Composit& other):
+  list_(new Shape*[other.size_]),
+  size_(0)
 {
   try
   {
-    const double rectangle_width = 4.0;
-    const double rectangle_height = 6.0;
-
-    const double rectangle_x = 2.0;
-    const double rectangle_y = 3.0;
-
-    const double xquare_diagonal = 4.0;
-    const double xquare_x = -3.0;
-    const double xquare_y = 2.0;
-
-    const double diamond_diagonal_x = 6.0;
-    const double diamond_diagonal_y = 4.0;
-    const double diamond_x = 5.0;
-    const double diamond_y = -2.0;
-    Rectangle rect(rectangle_width, rectangle_height, {rectangle_x, rectangle_y});
-    Xquare xq(xquare_diagonal, {xquare_x, xquare_y});
-    Diamond diam(diamond_diagonal_x, diamond_diagonal_y, {diamond_x, diamond_y});
-
-    Composit shapes;
-    shapes.append(&rect);
-    shapes.append(&xq);
-    shapes.append(&diam);
-
-    std::cout << "Before scaling:\n";
-    ganev::printShapes(shapes);
-    std::cout << "\n";
-
-    point_t pivot{0.0, 0.0};
-    double coeff = 0.0;
-
-    if (!(std::cin >> pivot.x >> pivot.y))
+    for (int i = 0; i < other.size_; i++)
     {
-      throw std::invalid_argument("Invalid coordinates");
+      list_[i] = other.list_[i]->clone();
+      size_++;
     }
-    if (!(std::cin >> coeff))
-    {
-      throw std::invalid_argument("Invalid coefficient");
-    }
-    ganev::scaleAll(shapes, pivot, coeff);
-
-    std::cout << "After scaling\n";
-    ganev::printShapes(shapes);
   }
-  catch (const std::exception& e)
+  catch (...)
   {
-    std::cerr << e.what() << '\n';
-    return 1;
+    clear();
+    throw;
   }
-  return 0;
 }
 
-void ganev::printShapes(Composit& shapes)
+Composit::Composit(Composit&& other):
+  list_(other.list_), size_(other.size_)
 {
-  double total_area = 0.0;
-
-  double min_x = 0.0;
-  double max_x = 0.0;
-  double min_y = 0.0;
-  double max_y = 0.0;
-
-  for (int i = 0; i < shapes.size(); i++)
-  {
-    Shape& shape = shapes.at(i);
-    const double area = shape.getArea();
-    const rectangle_t frame = shape.getFrameRect();
-
-    std::cout << i << "Area: " << area << "\n";
-    std::cout << "Frame width " << frame.width << "\n";
-    std::cout << "Frame height " << frame.height << "\n";
-    std::cout << "Center " << frame.pos.x << " " << frame.pos.y << "\n";
-    total_area += area;
-
-    const double left = frame.pos.x - frame.width / 2.0;
-    const double right = frame.pos.x + frame.width / 2.0;
-    const double bottom = frame.pos.y - frame.height / 2.0;
-    const double top = frame.pos.y + frame.height / 2.0;
-
-    if (i == 0)
-    {
-      min_x = left;
-      max_x = right;
-      min_y = bottom;
-      max_y = top;
-    }
-    else
-    {
-      if (left < min_x)
-      {
-        min_x = left;
-      }
-      if (right > max_x)
-      {
-        max_x = right;
-      }
-      if (bottom < min_y)
-      {
-        min_y = bottom;
-      }
-      if (top > max_y)
-      {
-        max_y = top;
-      }
-    }
-  }
-  const double half = 2.0;
-  std::cout << "Total area: " << total_area << "\n";
-  std::cout << "Total frame rectangle width: " << max_x - min_x << "\n";
-  std::cout << "Total frame rectangle height: " << max_y - min_y << "\n";
-  std::cout << "Center: " << (min_x + max_x) / half << " " << (min_y + max_y) / half << "\n";
+  other.list_ = nullptr;
+  other.size_ = 0;
 }
 
-void ganev::scaleAll(Composit& shapes, const point_t& pivot, double coefficient)
+Composit& Composit::operator=(const Composit& other)
 {
-  if (coefficient <= 0)
+  Composit tmp(other);
+  return *this = std::move(tmp);
+}
+
+Composit& Composit::operator=(Composit&& other)
+{
+  if (this != &other)
   {
-    throw std::invalid_argument("Invalid scaling argument");
+    clear();
+    list_ = other.list_;
+    size_ = other.size_;
+    other.list_ = nullptr;
+    other.size_ = 0;
   }
 
-  for (int i = 0; i < shapes.size(); i++)
+  return *this;
+}
+
+Composit::~Composit()
+{
+  clear();
+}
+
+void Composit::add(Shape* shape, int index)
+{
+  Shape** const tmp = new Shape*[size_ + 1];
+  for (int i = 0; i < index; i++)
   {
-    Shape& shape = shapes.at(i);
-    const point_t center = shape.getFrameRect().pos;
-    shape.move(pivot);
-    shape.scale(coefficient);
-    shape.move((center.x - pivot.x) * coefficient, (center.y - pivot.y) * coefficient);
+    tmp[i] = list_[i];
   }
+  tmp[index] = shape;
+  for (int i = index; i < size_; i++)
+  {
+    tmp[i + 1] = list_[i];
+  }
+  delete[] list_;
+  list_ = tmp;
+  size_++;
+}
+
+void Composit::preappend(Shape* shape)
+{
+  add(shape, 0);
+}
+
+void Composit::append(Shape* shape)
+{
+  add(shape, size_);
+}
+
+Shape& Composit::last()
+{
+  return *list_[size_ - 1];
+}
+
+const Shape& Composit::last() const
+{
+  return *list_[size_ - 1];
+}
+
+Shape& Composit::first()
+{
+  return *list_[0];
+}
+
+const Shape& Composit::first() const
+{
+  return *list_[0];
+}
+
+Shape& Composit::at(int index)
+{
+  if (index < 0 || index >= size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  return *list_[index];
+}
+
+const Shape& Composit::at(int index) const
+{
+  if (index < 0 || index >= size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  return *list_[index];
+}
+
+Shape& Composit::get(int index)
+{
+  return *list_[index];
+}
+
+const Shape& Composit::get(int index) const
+{
+  return *list_[index];
+}
+
+void Composit::remove(int index)
+{
+  if (index < 0 || index >= size_)
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  Shape** const tmp = new Shape*[size_ - 1];
+  for (int i = 0; i < index; i++)
+  {
+    tmp[i] = list_[i];
+  }
+  for (int i = index + 1; i < size_; i++)
+  {
+    tmp[i - 1] = list_[i];
+  }
+  delete list_[index];
+  delete[] list_;
+  list_ = tmp;
+  size_--;
+}
+
+void Composit::dropFirst()
+{
+  if (empty())
+  {
+    throw std::logic_error("Shape is empty");
+  }
+  return remove(0);
+}
+
+void Composit::dropLast()
+{
+  if (empty())
+  {
+    throw std::logic_error("Shape is empty");
+  }
+  return remove(size_ - 1);
+}
+
+void Composit::clear()
+{
+  for (int i = 0; i < size_; i++)
+  {
+    delete list_[i];
+  }
+  delete[] list_;
+  list_ = nullptr;
+  size_ = 0;
+}
+
+int Composit::size() const
+{
+  return size_;
+}
+
+bool Composit::empty() const
+{
+  return size_ == 0;
 }
